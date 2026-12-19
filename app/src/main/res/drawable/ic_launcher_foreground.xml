@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- calculator body -->
+    <path
+        android:fillColor="#FBE3FF"
+        android:pathData="M38,28h32a6,6 0 0 1 6,6v40a6,6 0 0 1 -6,6h-32a6,6 0 0 1 -6,-6v-40a6,6 0 0 1 6,-6z" />
+
+    <!-- display -->
+    <path
+        android:fillColor="#0E0E13"
+        android:pathData="M39,35h30a2,2 0 0 1 2,2v8a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-8a2,2 0 0 1 2,-2z" />
+
+    <!-- keys, row 1 -->
+    <path
+        android:fillColor="#393D52"
+        android:pathData="M43,57m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+    <path
+        android:fillColor="#393D52"
+        android:pathData="M54,57m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+    <path
+        android:fillColor="#393D52"
+        android:pathData="M65,57m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+
+    <!-- keys, row 2 -->
+    <path
+        android:fillColor="#393D52"
+        android:pathData="M43,68m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+    <path
+        android:fillColor="#393D52"
+        android:pathData="M54,68m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+    <path
+        android:fillColor="#4E5280"
+        android:pathData="M65,68m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+</vector>
