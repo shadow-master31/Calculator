@@ -117,11 +117,7 @@ private fun CalculatorScreen(vm: CalcViewModel) {
 
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             Display(state = state, modifier = Modifier.fillMaxSize())
-            AnimatedVisibility(
-                visible = historyOpen,
-                enter = fadeIn(),
-                exit = fadeOut(),
-            ) {
+            if (historyOpen) {
                 HistoryPanel(
                     entries = state.history,
                     onPick = {
