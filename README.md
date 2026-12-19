@@ -63,4 +63,4 @@ The tests for the parser and keypad rules are in `app/src/test/`. The build work
 
 ## Release builds
 
-The workflow only produces a debug APK. To publish on the Play Store you would need to create a signing key and configure it for the `release` build type in `app/build.gradle.kts`.
+The workflow only produces a debug APK. configure it for the `release` build type in `app/build.gradle.kts`.
