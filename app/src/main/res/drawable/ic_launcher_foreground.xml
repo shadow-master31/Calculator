@@ -5,35 +5,43 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- calculator body -->
-    <path
-        android:fillColor="#FBE3FF"
-        android:pathData="M38,28h32a6,6 0 0 1 6,6v40a6,6 0 0 1 -6,6h-32a6,6 0 0 1 -6,-6v-40a6,6 0 0 1 6,-6z" />
-
-    <!-- display -->
-    <path
-        android:fillColor="#0E0E13"
-        android:pathData="M39,35h30a2,2 0 0 1 2,2v8a2,2 0 0 1 -2,2h-30a2,2 0 0 1 -2,-2v-8a2,2 0 0 1 2,-2z" />
-
-    <!-- keys, row 1 -->
-    <path
-        android:fillColor="#393D52"
-        android:pathData="M43,57m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
-    <path
-        android:fillColor="#393D52"
-        android:pathData="M54,57m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
-    <path
-        android:fillColor="#393D52"
-        android:pathData="M65,57m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
-
-    <!-- keys, row 2 -->
-    <path
-        android:fillColor="#393D52"
-        android:pathData="M43,68m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
-    <path
-        android:fillColor="#393D52"
-        android:pathData="M54,68m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+    <!-- top left key: plus -->
     <path
         android:fillColor="#4E5280"
-        android:pathData="M65,68m-3.5,0a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0" />
+        android:pathData="M41,41m-13,0a13,13 0 1 0 26,0a13,13 0 1 0 -26,0" />
+    <path
+        android:pathData="M35,41L47,41M41,35L41,47"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+
+    <!-- top right key: minus -->
+    <path
+        android:fillColor="#393D52"
+        android:pathData="M67,41m-13,0a13,13 0 1 0 26,0a13,13 0 1 0 -26,0" />
+    <path
+        android:pathData="M61,41L73,41"
+        android:strokeColor="#D5D8EE"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+
+    <!-- bottom left key: multiply -->
+    <path
+        android:fillColor="#393D52"
+        android:pathData="M41,67m-13,0a13,13 0 1 0 26,0a13,13 0 1 0 -26,0" />
+    <path
+        android:pathData="M36.5,62.5L45.5,71.5M45.5,62.5L36.5,71.5"
+        android:strokeColor="#D5D8EE"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+
+    <!-- bottom right key: equals -->
+    <path
+        android:fillColor="#FBE3FF"
+        android:pathData="M67,67m-13,0a13,13 0 1 0 26,0a13,13 0 1 0 -26,0" />
+    <path
+        android:pathData="M61,64.5L73,64.5M61,69.5L73,69.5"
+        android:strokeColor="#5D4366"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
 </vector>
