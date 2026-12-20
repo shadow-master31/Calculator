@@ -36,10 +36,29 @@ jobs:
           BT="$SDK/build-tools/$(ls "$SDK/build-tools" | sort -V | tail -1)"
           echo "BUILD_TOOLS=$BT" >> "$GITHUB_ENV"
 
-      - name: Decode keystore
+      - name: Decode and check keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE_BASE64 secret is empty or missing"
+            exit 1
+          fi
+          # Strip whitespace, quotes and any PEM-style header/footer lines
+          echo "$KEYSTORE_BASE64" \
+            | grep -v -- '-----' \
+            | tr -d ' \r\n"' \
+            | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "Keystore size: $(stat -c%s "$RUNNER_TEMP/release.jks") bytes"
+          if ! keytool -list -keystore "$RUNNER_TEMP/release.jks" \
+               -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::Keystore could not be opened. Re-create KEYSTORE_BASE64 and check KEYSTORE_PASSWORD and KEY_ALIAS."
+            keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" || true
+            exit 1
+          fi
+          echo "Keystore OK, alias found"
 
       - name: Zipalign and sign APK
         env:
@@ -48,7 +67,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           UNSIGNED=$(ls app/build/outputs/apk/release/*-unsigned.apk | head -n 1)
-          "$BUILD_TOOLS/zipalign" -v -p 4 "$UNSIGNED" aligned.apk
+          "$BUILD_TOOLS/zipalign" -p 4 "$UNSIGNED" aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
             --ks "$RUNNER_TEMP/release.jks" \
             --ks-key-alias "$KEY_ALIAS" \
